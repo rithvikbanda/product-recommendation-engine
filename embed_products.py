@@ -12,7 +12,6 @@ from typing import Iterable, Set
 import numpy as np
 import pandas as pd
 
-# You need: pip install sentence-transformers
 from sentence_transformers import SentenceTransformer
 
 
