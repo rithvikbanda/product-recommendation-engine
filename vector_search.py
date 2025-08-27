@@ -14,7 +14,7 @@ from typing import Iterable, List, Optional, Tuple
 import faiss                      # pip install faiss-cpu
 import numpy as np
 import pandas as pd
-from sentence_transformers import SentenceTransformer  # for text queries
+from sentence_transformers import SentenceTransformer  
 
 
 # =========================
@@ -234,7 +234,7 @@ def recommendations_for_customer(
     # Simple top-k search first
     index = faiss.IndexFlatIP(filtered_emb.shape[1])
     index.add(filtered_emb.astype("float32"))
-    D, I = cosine_ip_search(index, q, top_k * 5)  # overfetch; we'll MMR or slice later
+    D, I = cosine_ip_search(index, q, top_k * 5)  # overfetch
 
     # Build candidate frame
     idx_map = np.where(mask)[0]
