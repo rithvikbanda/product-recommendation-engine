@@ -98,8 +98,7 @@ def clean_dataframe(raw: pd.DataFrame) -> pd.DataFrame:
     df = df[(df["Quantity"] > 0) & (df["UnitPrice"] > 0)]
     logging.info("Filtered %d rows with non-positive qty/price", before - len(df))
 
-    # Light winsorization to cap extreme outliers on UnitPrice
-    # (keeps demo stable while avoiding distorting downstream embeddings)
+    # Cap extreme outliers on UnitPrice
     cap = df["UnitPrice"].quantile(0.999)
     if pd.notna(cap) and cap > 0:
         df.loc[df["UnitPrice"] > cap, "UnitPrice"] = cap
@@ -107,7 +106,7 @@ def clean_dataframe(raw: pd.DataFrame) -> pd.DataFrame:
     # Compute spend
     df["TotalSpend"] = (df["Quantity"] * df["UnitPrice"]).round(2)
 
-    # Sort for determinism (useful for tests and reproducibility)
+    # Sort for determinism
     df = df.sort_values(["CustomerID", "InvoiceDate", "InvoiceNo", "StockCode"]).reset_index(drop=True)
 
     return df
