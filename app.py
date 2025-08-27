@@ -10,13 +10,13 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-# Try to import your upgraded rag_search; if not found, provide light fallbacks.
+# Try to import rag_search
 try:
-    import rag_search as rs  # uses your upgraded script if in PYTHONPATH / same dir
+    import rag_search as rs  
 except Exception as e:
     rs = None
 
-    # ---- Light inline fallbacks (subset of rag_search functionality) ----
+    # ---- Fallbacks (if import not working) ----
     import faiss
     from sentence_transformers import SentenceTransformer
 
@@ -167,7 +167,7 @@ def load_catalog_cached(pmeta: str, pemb: str, cmeta: str, cemb: str, cleaned: s
     ce = np.load(cemb) if cemb and Path(cemb).exists() else None
     cd = pd.read_csv(cleaned) if cleaned and Path(cleaned).exists() else None
     if rs is not None:
-        # Use your full-featured loader
+        # Use full-featured loader
         return rs.load_catalog(Path(pmeta), Path(pemb), Path(cmeta) if cm is not None else None, Path(cemb) if ce is not None else None, Path(cleaned) if cd is not None else None)
     else:
         return _Catalog(pm, pe, cm, ce, cd)
